@@ -1,0 +1,14 @@
+commands_restrictions:
+  queue:
+    conditions:
+      - sender = @par94864
+queue_rules:
+  - name: default
+merge_protections_settings:
+  auto_merge_conditions: false
+merge_protections:
+  - name: a review, except for the release team
+    if:
+      - author != @par94864
+    success_conditions:
+      - "#approved-reviews-by >= 1"
